@@ -1,4 +1,4 @@
-# 🛡️ ShieldGig — AI-Powered Parametric Income Insurance for Q-Commerce Delivery Partners
+# ShieldGig — AI-Powered Parametric Income Insurance for Q-Commerce Delivery Partners
 
 > **Guidewire DEVTrails 2026 | University Hackathon**
 > Protecting the last-mile warriors of India's instant delivery economy.
@@ -7,11 +7,11 @@
 
 ## System Architecture
 
-![System Architecture](architecture-diagram.png)
+![System Architecture](docs/architecture-diagram.png)
 
 ---
 
-## 📌 Table of Contents
+## Table of Contents
 
 1. [Problem Understanding & Persona](#1-problem-understanding--persona)
 2. [Real-Life Scenario](#2-real-life-scenario)
@@ -23,12 +23,13 @@
 8. [Tech Stack](#8-tech-stack)
 9. [Development Plan](#9-development-plan)
 10. [Innovation Highlights](#10-innovation-highlights)
+11. [Running the Prototype](#running-the-prototype)
 
 ---
 
 ## 1. Problem Understanding & Persona
 
-### 👤 Who is Our User?
+### Who is Our User?
 
 **Persona: Zepto / Blinkit Q-Commerce Delivery Partner**
 
@@ -40,7 +41,7 @@
 - **Delivery Model:** Hyper-local, 10-minute delivery windows
 - **Device:** Android smartphone (primary interface)
 
-### ❗ Problems They Face
+### Problems They Face
 
 Q-Commerce delivery partners face **unique, heightened vulnerabilities** compared to food delivery:
 
@@ -54,7 +55,7 @@ Q-Commerce delivery partners face **unique, heightened vulnerabilities** compare
 
 **Key insight:** Q-Commerce workers operate in **10-minute delivery windows** — even a 2-hour disruption during peak hours (6–9 PM) can wipe out 30–40% of their daily income. Unlike food delivery, Q-Commerce has no "slow period" buffer — every hour counts.
 
-> ⚠️ **Coverage Scope:** This platform insures **LOSS OF INCOME ONLY**. It does NOT cover health, vehicle repair, accidents, or any physical damage.
+> **Coverage Scope:** This platform insures **LOSS OF INCOME ONLY**. It does NOT cover health, vehicle repair, accidents, or any physical damage.
 
 ---
 
@@ -68,7 +69,7 @@ Q-Commerce delivery partners face **unique, heightened vulnerabilities** compare
 - **9:01 AM:** ShieldGig automatically logs a claim on Ravi's behalf — **zero action required from Ravi**
 - **9:05 AM:** Fraud detection engine validates: GPS confirms Ravi is stationary in delivery zone, weather data cross-verified from 2 sources, no duplicate claim
 - **9:07 AM:** ₹280 income protection payout credited to Ravi's UPI — covering ~4 lost delivery hours
-- **Ravi never filed anything.** He just received a notification: *"Heavy rain detected in your zone. ₹280 income protection credited. Stay safe 🌧️"*
+- **Ravi never filed anything.** He just received a notification: *"Heavy rain detected in your zone. ₹280 income protection credited. Stay safe."*
 
 ---
 
@@ -121,7 +122,7 @@ STEP 5: NOTIFICATION & DASHBOARD
 
 ## 4. Weekly Premium Model
 
-### 💰 Pricing Philosophy
+### Pricing Philosophy
 
 Premiums are **weekly, dynamic, and hyper-local** — not flat rates. A partner in a flood-prone area pays more; a partner in a low-risk zone pays less.
 
@@ -133,7 +134,7 @@ Premiums are **weekly, dynamic, and hyper-local** — not flat rates. A partner 
 | **Standard** | ₹69/week | ₹1,000 | Moderate-risk zones |
 | **Premium** | ₹99/week | ₹1,800 | High-risk / monsoon zones |
 
-### 📊 Dynamic Pricing Factors (AI-Calculated)
+### Dynamic Pricing Factors (AI-Calculated)
 
 ```
 Weekly Premium = Base Rate
@@ -286,7 +287,7 @@ Before any trigger fires a payout:
 
 ## 9. Development Plan
 
-### Phase 1 (March 4–20): Ideation & Foundation ✅
+### Phase 1 (March 4–20): Ideation & Foundation (complete)
 - [x] Persona research and scenario definition
 - [x] Weekly premium model design
 - [x] Parametric trigger logic defined
@@ -316,7 +317,7 @@ Before any trigger fires a payout:
 
 ## 10. Innovation Highlights
 
-### 🌟 What Makes ShieldGig Different
+### What Makes ShieldGig Different
 
 1. **Hyper-local Zone Pricing** — Premium varies by pin code, not just city. A Blinkit partner in Velachery (flood-prone) pays differently than one in Nungambakkam.
 
@@ -330,29 +331,45 @@ Before any trigger fires a payout:
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
-shieldgig/
-├── README.md                    ← This document
-├── architecture-diagram.png     ← System architecture diagram
-├── ShieldGig_Prototype.jsx      ← React PWA prototype (Partner UI)
+shieldgig-devtrails-2026/
+├── README.md
+├── LICENSE
 ├── docs/
-│   └── prototype-screens/       ← UI wireframes / screenshots
-└── .github/workflows/           ← CI/CD pipelines (Phase 2+)
+│   └── architecture-diagram.png   System architecture
+└── prototype/                     Partner app prototype (React + Vite)
+    ├── index.html
+    ├── package.json
+    └── src/
+        ├── App.jsx                Home, Policy and Claims screens
+        └── main.jsx
 ```
 
+## Running the Prototype
+
+The prototype is a mobile-first React app showing the partner experience: active coverage, live trigger monitoring, an automatic claim payout (use **Simulate disruption**) and claim history. Data is mocked; no backend is required.
+
+```bash
+cd prototype
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Open it in the browser's phone view (DevTools device toolbar) for the intended layout.
+
 ---
 
-## 👥 Team
+## Team
 
-> *[Chaitanya Desai, Navya Raj, Manthan Hanchate, Akanksha Priya]*
+Chaitanya Desai · Navya Raj · Manthan Hanchate · Akanksha Priya
 
 ---
 
-## 📄 License
+## License
 
-MIT License — Built for Guidewire DEVTrails 2026 University Hackathon.
+MIT License (see [LICENSE](LICENSE)). Built for the Guidewire DEVTrails 2026 University Hackathon.
 
 ---
 

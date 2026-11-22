@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
-
-const SCREENS = ["home", "policy", "claims"];
+import { useState } from "react";
+import { Ban, Check, Clapperboard, CloudRain, FileText, Home, ShieldCheck, Thermometer, Wallet, Wind, Zap } from "lucide-react";
 
 const workerData = {
   name: "Ravi Kumar",
@@ -48,11 +47,11 @@ const claimsHistory = [
 ];
 
 const triggerThresholds = [
-  { icon: "🌧", label: "Heavy Rain", condition: "≥ 40mm/hr for 30min", active: false },
-  { icon: "🌫", label: "Severe AQI", condition: "≥ 300 for 1hr", active: false },
-  { icon: "🌡", label: "Extreme Heat", condition: "≥ 42°C for 2hrs", active: false },
-  { icon: "🚫", label: "Curfew / Bandh", condition: "Govt-declared shutdown", active: false },
-  { icon: "⚡", label: "Flash Flood", condition: "IMD Red Alert issued", active: false },
+  { Icon: CloudRain, label: "Heavy Rain", condition: "≥ 40mm/hr for 30min", active: false },
+  { Icon: Wind, label: "Severe AQI", condition: "≥ 300 for 1hr", active: false },
+  { Icon: Thermometer, label: "Extreme Heat", condition: "≥ 42°C for 2hrs", active: false },
+  { Icon: Ban, label: "Curfew / Bandh", condition: "Govt-declared shutdown", active: false },
+  { Icon: Zap, label: "Flash Flood", condition: "IMD Red Alert issued", active: false },
 ];
 
 function StatusBadge({ status }) {
@@ -107,7 +106,7 @@ function LiveAlert({ onDismiss, payout }) {
           boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
         }}
       >
-        <div style={{ fontSize: 52, marginBottom: 8 }}>🌧</div>
+        <CloudRain size={52} color="#1d4ed8" style={{ marginBottom: 8 }} aria-hidden="true" />
         <div
           style={{
             fontSize: 13,
@@ -149,11 +148,11 @@ function LiveAlert({ onDismiss, payout }) {
             color: "#9ca3af",
           }}
         >
-          <span>✅ GPS verified</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><Check size={13} color="#16a34a" /> GPS verified</span>
           <span>·</span>
-          <span>✅ Dual-source confirmed</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><Check size={13} color="#16a34a" /> Dual-source confirmed</span>
           <span>·</span>
-          <span>✅ No duplicates</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><Check size={13} color="#16a34a" /> No duplicates</span>
         </div>
         <button
           onClick={onDismiss}
@@ -301,7 +300,7 @@ function HomeScreen({ onSimulate, showSimBtn }) {
                 padding: "10px 12px",
               }}
             >
-              <span style={{ fontSize: 18 }}>{t.icon}</span>
+              <t.Icon size={18} color="#0f766e" aria-hidden="true" />
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>{t.label}</div>
                 <div style={{ fontSize: 11, color: "#6b7280" }}>{t.condition}</div>
@@ -337,7 +336,8 @@ function HomeScreen({ onSimulate, showSimBtn }) {
             letterSpacing: "0.02em",
           }}
         >
-          🎬 Simulate disruption (demo)
+          <Clapperboard size={16} style={{ verticalAlign: "-3px", marginRight: 6 }} aria-hidden="true" />
+          Simulate disruption (demo)
         </button>
       )}
     </div>
@@ -487,7 +487,7 @@ function ClaimsScreen() {
           <div style={{ fontSize: 28, fontWeight: 800 }}>₹{total}</div>
           <div style={{ fontSize: 12, opacity: 0.8 }}>across {claimsHistory.length} auto-claims</div>
         </div>
-        <div style={{ fontSize: 40 }}>🛡</div>
+        <ShieldCheck size={40} aria-hidden="true" />
       </div>
 
       <div style={{ fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 8 }}>
@@ -508,9 +508,11 @@ function ClaimsScreen() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 20 }}>
-                  {c.trigger === "Heavy Rain" ? "🌧" : "🌫"}
-                </span>
+                {c.trigger === "Heavy Rain" ? (
+                  <CloudRain size={20} color="#1d4ed8" aria-hidden="true" />
+                ) : (
+                  <Wind size={20} color="#6b7280" aria-hidden="true" />
+                )}
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>{c.trigger}</div>
                   <div style={{ fontSize: 11, color: "#6b7280" }}>{c.date}</div>
@@ -561,9 +563,9 @@ export default function ShieldGig() {
   };
 
   const navItems = [
-    { id: "home", icon: "🏠", label: "Home" },
-    { id: "policy", icon: "📋", label: "Policy" },
-    { id: "claims", icon: "💰", label: "Claims" },
+    { id: "home", Icon: Home, label: "Home" },
+    { id: "policy", Icon: FileText, label: "Policy" },
+    { id: "claims", Icon: Wallet, label: "Claims" },
   ];
 
   return (
@@ -679,7 +681,7 @@ export default function ShieldGig() {
               borderTop: screen === n.id ? "2px solid #0f766e" : "2px solid transparent",
             }}
           >
-            <span style={{ fontSize: 18 }}>{n.icon}</span>
+            <n.Icon size={18} color={screen === n.id ? "#0f766e" : "#9ca3af"} aria-hidden="true" />
             <span
               style={{
                 fontSize: 11,
