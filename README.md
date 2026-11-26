@@ -349,6 +349,8 @@ shieldgig-devtrails-2026/
 
 ## Running the Prototype
 
+**Live demo:** https://chaitanya697.github.io/shieldgig-devtrails-2026/ (deployed by `.github/workflows/pages.yml` on every push to `main`).
+
 The prototype is a mobile-first React app showing the partner experience: active coverage, live trigger monitoring, an automatic claim payout (use **Simulate disruption**) and claim history. Data is mocked; no backend is required.
 
 ```bash
